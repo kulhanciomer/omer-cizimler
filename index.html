@@ -3,35 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ömer Külhancı | Çizimler & Fikirler</title>
-    
+    <title>Ömer Külhancı | Çizimler &amp; Fikirler</title>
+    <meta name="description" content="Ömer Külhancı — Kavramlar, karalamalar ve görsel notlar arşivi.">
+    <meta property="og:title" content="Ömer Külhancı | Çizimler &amp; Fikirler">
+    <meta property="og:description" content="Kavramlar, karalamalar ve görsel notlar arşivi.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kulhanciomer.github.io/omer-cizimler/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e1bc83'/%3E%3Cstop offset='100%25' stop-color='%239079b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='26' font-weight='600' fill='%23111111'%3E%C3%96K%3C/text%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <style>
-        body {
-            background-color: #0a0a0a;
-            font-family: 'Inter', sans-serif;
-            color: #f3f4f6;
-        }
-        .font-serif { font-family: 'Playfair Display', serif; }
-        
-        .gallery-card {
-            background: #121212;
-            border: 1px solid #262626;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .gallery-card:hover {
-            transform: translateY(-4px);
-            border-color: #e1bc83;
-            box-shadow: 0 10px 30px -10px rgba(225, 188, 131, 0.15);
+        :root {
+            --bg-canvas: #0a0a0a;
+            --bg-surface: #121215;
+            --border-subtle: rgba(255, 255, 255, 0.07);
+            --gold: #e1bc83;
+            --violet: #9079b6;
         }
 
+        body {
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(ellipse 75% 35% at 50% 0%, rgba(144, 121, 182, 0.12) 0%, rgba(225, 188, 131, 0.04) 40%, transparent 72%);
+            background-attachment: fixed;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Focus ring for keyboard accessibility */
+        button:focus-visible,
+        a:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* Masonry wall — natural aspect ratio, zero cropping */
+        .gallery-masonry {
+            column-count: 2;
+            column-gap: 0.9rem;
+        }
+        @media (min-width: 768px) {
+            .gallery-masonry {
+                column-count: 3;
+                column-gap: 1.25rem;
+            }
+        }
+        @media (min-width: 1280px) {
+            .gallery-masonry {
+                column-count: 4;
+                column-gap: 1.35rem;
+            }
+        }
+
+        .gallery-masonry .art-card {
+            break-inside: avoid;
+            margin-bottom: 0.9rem;
+        }
+        @media (min-width: 768px) {
+            .gallery-masonry .art-card {
+                margin-bottom: 1.25rem;
+            }
+        }
+        @media (min-width: 1280px) {
+            .gallery-masonry .art-card {
+                margin-bottom: 1.35rem;
+            }
+        }
+
+        /* Single-column Focus (Sketchbook) mode — browse large without clicking */
+        .gallery-focus {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.25rem;
+            max-width: 44rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .gallery-focus .art-card {
+            width: 100%;
+        }
+
+        .art-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+        .art-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(225, 188, 131, 0.45);
+            box-shadow: 0 16px 36px -16px rgba(225, 188, 131, 0.16);
+        }
+
+        .art-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            opacity: 0.92;
+            transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .art-card:hover img {
+            opacity: 1;
+            transform: scale(1.015);
+        }
+
+        /* Lightbox */
         #lightbox {
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
         }
         #lightbox.hidden-lightbox {
             opacity: 0;
@@ -43,72 +133,144 @@
             pointer-events: auto;
             visibility: visible;
         }
+
+        #lightbox-img {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+            cursor: zoom-in;
+        }
+        #lightbox-img.zoomed {
+            transform: scale(1.65);
+            cursor: zoom-out;
+        }
+
+        /* Hide scrollbar on filter & filmstrip strips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen py-12 px-4 sm:px-8 flex flex-col items-center">
+<body class="min-h-screen flex flex-col items-center px-4 sm:px-8 pt-6 pb-14">
+
+    <!-- Minimal Top Navigation -->
+    <nav class="w-full max-w-6xl flex items-center justify-between pb-6 mb-6 border-b border-white/[0.06] text-xs">
+        <a href="https://kulhanciomer.github.io/omerkulhanci/" class="inline-flex items-center gap-2.5 text-zinc-400 hover:text-[#e1bc83] transition-colors group">
+            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#e1bc83] to-[#9079b6] flex items-center justify-center text-[11px] font-serif text-[#111111] font-semibold tracking-tighter shadow-sm">ÖK</span>
+            <span class="inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                Ana Sayfa
+            </span>
+        </a>
+        <span id="header-stats" class="font-mono text-zinc-500">Yükleniyor...</span>
+    </nav>
 
     <!-- Header -->
-    <header class="w-full max-w-6xl flex flex-col items-center mb-12 text-center">
-        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#e1bc83] to-[#9079b6] flex items-center justify-center mb-5 shadow-md">
-            <span class="text-2xl font-serif text-[#111111] font-semibold tracking-tighter">ÖK</span>
+    <header class="w-full max-w-6xl flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
+        <div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-serif text-[#f8fafc] tracking-tight">
+                Çizimler &amp; Fikirler
+            </h1>
+            <p class="mt-2.5 text-zinc-400 max-w-xl text-sm sm:text-base font-light leading-relaxed">
+                Kavramlar, karalamalar ve görsel notlar.
+            </p>
         </div>
-        <h1 class="text-3xl md:text-5xl font-serif mb-3 text-[#e1bc83]">Çizimler & Fikirler</h1>
-        <p class="text-gray-400 max-w-xl text-base md:text-lg font-light leading-relaxed">
-            Kavramlar, karalamalar ve görsel notlar.
-        </p>
-        <span id="drawing-count" class="mt-4 text-xs md:text-sm text-gray-500 font-mono">Yükleniyor...</span>
+
+        <!-- View Mode Switch: Duvar (Masonry) vs Odak (Single Column) -->
+        <div class="inline-flex items-center self-start md:self-auto rounded-full bg-[#121215] border border-white/[0.08] p-1 gap-1" role="group" aria-label="Görünüm modu">
+            <button id="mode-wall-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                Duvar
+            </button>
+            <button id="mode-focus-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="18" x="5" y="3" rx="2"/></svg>
+                Odak
+            </button>
+        </div>
     </header>
 
-    <!-- Main Drawings Gallery Grid -->
-    <main id="gallery-grid" class="w-full max-w-6xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 mb-16">
-        <!-- Dynamic drawing images inserted here -->
+    <!-- Sticky Minimal Control Bar (Section Switch + Auto Year Filters + Shuffle) -->
+    <div class="sticky top-0 z-30 w-full max-w-6xl bg-[#0a0a0a]/85 backdrop-blur-md border-y border-white/[0.06] py-3 mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Section Switch: Çizimler / Fotoğraflar -->
+            <div class="inline-flex items-center gap-1.5" role="tablist" aria-label="Koleksiyon">
+                <button id="section-drawings-btn" type="button" role="tab" class="px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer">
+                    Çizimler
+                </button>
+                <button id="section-photos-btn" type="button" role="tab" class="px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer">
+                    Fotoğraflar
+                </button>
+            </div>
+
+            <!-- Auto-derived Period Filters + Shuffle -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
+                <div id="period-filters" class="inline-flex items-center gap-1.5"></div>
+                <button id="shuffle-btn" type="button" title="Sırayı karıştır" class="px-3 py-1.5 rounded-full text-xs text-[#e1bc83] bg-[#141418] border border-[#e1bc83]/25 hover:bg-[#e1bc83]/10 transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+                    Karıştır
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Gallery Container -->
+    <main id="gallery-stage" class="w-full max-w-6xl mb-16">
+        <!-- Dynamic artwork items inserted here -->
     </main>
 
-    <!-- Separate Photos Section (Bottom Collapsible) -->
-    <section class="w-full max-w-6xl border-t border-[#262626] pt-12 flex flex-col items-center">
-        <button id="toggle-photos-btn" class="px-6 py-3 bg-[#171717] hover:bg-[#222222] border border-[#262626] hover:border-[#e1bc83] text-[#e1bc83] text-sm font-medium rounded-full transition-all flex items-center gap-2 focus:outline-none shadow-md">
-            <i class="fa-regular fa-image"></i>
-            <span>Fotoğrafları Göster</span>
-            <i id="toggle-icon" class="fa-solid fa-chevron-down ml-1 text-xs"></i>
-        </button>
-
-        <div id="photos-container" class="hidden w-full mt-8">
-            <h2 class="text-center text-lg font-serif text-gray-300 mb-6">Fotoğraflar</h2>
-            <div id="photos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-                <!-- Dynamic photos inserted here -->
-            </div>
-        </div>
-    </section>
-
     <!-- Lightbox Modal -->
-    <div id="lightbox" class="hidden-lightbox fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-4 md:p-8">
-        <button id="close-btn" class="absolute top-6 right-6 text-gray-400 hover:text-white text-3xl z-50 p-2 transition-colors focus:outline-none">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme" class="hidden-lightbox fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6">
+        <!-- Lightbox Top Bar -->
+        <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-3 z-50">
+            <div class="flex items-center gap-3 min-w-0">
+                <span id="lightbox-counter" class="text-xs text-[#e1bc83] font-mono shrink-0"></span>
+                <span id="lightbox-meta" class="text-xs sm:text-sm text-zinc-400 truncate"></span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="zoom-btn" type="button" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-xs text-zinc-200 transition-colors cursor-pointer">
+                    Yakınlaştır
+                </button>
+                <button id="close-btn" type="button" aria-label="Kapat" class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.1] text-zinc-200 flex items-center justify-center transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+        </div>
 
-        <div class="flex-grow w-full max-w-5xl flex items-center justify-between relative my-auto">
-            <button id="prev-btn" class="absolute left-2 md:left-4 z-40 text-gray-400 hover:text-[#e1bc83] text-2xl md:text-4xl p-3 bg-black/50 rounded-full backdrop-blur transition-all hover:scale-110 focus:outline-none">
-                <i class="fa-solid fa-chevron-left"></i>
+        <!-- Lightbox Image Area -->
+        <div id="lightbox-viewport" class="flex-1 w-full max-w-6xl mx-auto flex items-center justify-between relative my-3 overflow-hidden">
+            <button id="prev-btn" type="button" aria-label="Önceki" class="hidden sm:flex absolute left-1 md:left-3 z-40 w-11 h-11 rounded-full bg-black/60 hover:bg-black/85 border border-white/10 hover:border-[#e1bc83]/60 text-zinc-300 hover:text-[#e1bc83] items-center justify-center backdrop-blur transition-all cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
             </button>
 
-            <div class="w-full h-full flex items-center justify-center p-4">
-                <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full object-contain rounded-lg shadow-2xl border border-white/10 transition-all duration-300">
+            <div id="lightbox-img-wrap" class="w-full h-full flex items-center justify-center overflow-auto p-2 sm:p-6">
+                <img id="lightbox-img" src="" alt="Ömer Külhancı çizim" class="max-h-[72vh] max-w-full object-contain rounded-lg shadow-2xl border border-white/10 select-none">
             </div>
 
-            <button id="next-btn" class="absolute right-2 md:right-4 z-40 text-gray-400 hover:text-[#e1bc83] text-2xl md:text-4xl p-3 bg-black/50 rounded-full backdrop-blur transition-all hover:scale-110 focus:outline-none">
-                <i class="fa-solid fa-chevron-right"></i>
+            <button id="next-btn" type="button" aria-label="Sonraki" class="hidden sm:flex absolute right-1 md:right-3 z-40 w-11 h-11 rounded-full bg-black/60 hover:bg-black/85 border border-white/10 hover:border-[#e1bc83]/60 text-zinc-300 hover:text-[#e1bc83] items-center justify-center backdrop-blur transition-all cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
         </div>
 
-        <div class="w-full max-w-xl text-center mt-4">
-            <p id="lightbox-counter" class="text-xs text-[#e1bc83] font-mono mb-1"></p>
-            <p id="lightbox-title" class="text-sm text-gray-300 font-light"></p>
+        <!-- Lightbox Filmstrip -->
+        <div class="w-full max-w-4xl mx-auto">
+            <div id="lightbox-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-1 justify-start sm:justify-center"></div>
+            <p class="text-center text-[11px] text-zinc-600 mt-1.5 sm:hidden">Gezinmek için sola veya sağa kaydırın</p>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="mt-20 border-t border-[#262626] pt-8 w-full max-w-6xl text-center text-gray-500 text-xs md:text-sm">
-        © 2026 Ömer Külhancı. Tüm hakları saklıdır.
+    <footer class="mt-auto border-t border-white/[0.06] pt-6 w-full max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-2 text-zinc-500 text-xs">
+        <span>© 2026 Ömer Külhancı</span>
+        <a href="https://kulhanciomer.github.io/omerkulhanci/" class="hover:text-[#e1bc83] transition-colors">omerkulhanci.github.io</a>
     </footer>
 
     <!-- Scripts -->
@@ -187,92 +349,180 @@
             "assets/images/posts/17887721037521191.jpg"
 ];
 
-        let currentList = [];
-        let currentIndex = 0;
+        const MONTHS_TR = {
+            '01': 'Ocak', '02': 'Şubat', '03': 'Mart', '04': 'Nisan',
+            '05': 'Mayıs', '06': 'Haziran', '07': 'Temmuz', '08': 'Ağustos',
+            '09': 'Eylül', '10': 'Ekim', '11': 'Kasım', '12': 'Aralık'
+        };
 
-        const galleryGrid = document.getElementById('gallery-grid');
-        const drawingCount = document.getElementById('drawing-count');
-        const togglePhotosBtn = document.getElementById('toggle-photos-btn');
-        const photosContainer = document.getElementById('photos-container');
-        const photosGrid = document.getElementById('photos-grid');
-        const toggleIcon = document.getElementById('toggle-icon');
+        // Zero-maintenance metadata extraction from folder structure (e.g. posts/202407/...)
+        function parseItemMeta(path) {
+            const m = path.match(/\/(\d{4})(\d{2})\//);
+            if (m) {
+                const year = m[1];
+                const monthName = MONTHS_TR[m[2]] || m[2];
+                return { path, year, label: `${year} · ${monthName}` };
+            }
+            return { path, year: 'Arşiv', label: 'Arşiv' };
+        }
+
+        function shuffleCopy(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // State
+        let activeSection = 'drawings'; // 'drawings' | 'photos'
+        let activeYear = 'Tümü';
+        let viewMode = 'wall'; // 'wall' (Masonry) | 'focus' (Single Column)
+        let workingDrawings = shuffleCopy(drawingList.map(parseItemMeta));
+        const workingPhotos = photoList.map(parseItemMeta);
+
+        let lbList = [];
+        let lbIndex = 0;
+        let lbZoomed = false;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        // Elements
+        const galleryStage = document.getElementById('gallery-stage');
+        const headerStats = document.getElementById('header-stats');
+        const periodFiltersEl = document.getElementById('period-filters');
+        const sectionDrawingsBtn = document.getElementById('section-drawings-btn');
+        const sectionPhotosBtn = document.getElementById('section-photos-btn');
+        const modeWallBtn = document.getElementById('mode-wall-btn');
+        const modeFocusBtn = document.getElementById('mode-focus-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
 
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxCounter = document.getElementById('lightbox-counter');
-        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxMeta = document.getElementById('lightbox-meta');
+        const lightboxStrip = document.getElementById('lightbox-strip');
+        const zoomBtn = document.getElementById('zoom-btn');
         const prevBtn = document.getElementById('prev-btn');
         const nextBtn = document.getElementById('next-btn');
         const closeBtn = document.getElementById('close-btn');
 
-        // Shuffle array randomly
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
+        function getAvailableYears() {
+            const set = new Set(workingDrawings.map(d => d.year));
+            const numeric = [...set].filter(y => /^\d{4}$/.test(y)).sort((a, b) => b.localeCompare(a));
+            const rest = [...set].filter(y => !/^\d{4}$/.test(y));
+            return ['Tümü', ...numeric, ...rest];
         }
 
-        // Render Gallery
-        function renderGalleries() {
-            // Randomize drawing order on each visit/reload
-            shuffleArray(drawingList);
+        function getVisibleItems() {
+            if (activeSection === 'photos') return workingPhotos;
+            if (activeYear === 'Tümü') return workingDrawings;
+            return workingDrawings.filter(item => item.year === activeYear);
+        }
 
-            drawingCount.innerText = `${drawingList.length} Çizim & Karalama`;
+        function updateControlsUI() {
+            const visible = getVisibleItems();
+            headerStats.textContent = activeSection === 'drawings'
+                ? `${visible.length} / ${workingDrawings.length} çizim`
+                : `${workingPhotos.length} fotoğraf`;
 
-            // Drawings
-            galleryGrid.innerHTML = '';
-            drawingList.forEach((path, index) => {
-                const card = createCard(path, () => openLightbox(drawingList, index, 'Çizim'));
-                galleryGrid.appendChild(card);
-            });
+            // Section tabs
+            sectionDrawingsBtn.textContent = `Çizimler (${workingDrawings.length})`;
+            sectionPhotosBtn.textContent = `Fotoğraflar (${workingPhotos.length})`;
+            sectionPhotosBtn.style.display = workingPhotos.length === 0 ? 'none' : 'inline-flex';
 
-            // Photos
-            photosGrid.innerHTML = '';
-            photoList.forEach((path, index) => {
-                const card = createCard(path, () => openLightbox(photoList, index, 'Fotoğraf'));
-                photosGrid.appendChild(card);
-            });
+            sectionDrawingsBtn.className = activeSection === 'drawings'
+                ? 'px-3 py-1.5 rounded-full text-xs font-medium bg-[#e1bc83] text-[#0a0a0a] transition-colors cursor-pointer'
+                : 'px-3 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-100 bg-transparent border border-white/[0.08] transition-colors cursor-pointer';
 
-            if (photoList.length === 0) {
-                togglePhotosBtn.style.display = 'none';
+            sectionPhotosBtn.className = activeSection === 'photos'
+                ? 'px-3 py-1.5 rounded-full text-xs font-medium bg-[#e1bc83] text-[#0a0a0a] transition-colors cursor-pointer'
+                : 'px-3 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-100 bg-transparent border border-white/[0.08] transition-colors cursor-pointer';
+
+            // View mode switch
+            modeWallBtn.className = viewMode === 'wall'
+                ? 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#e1bc83] text-[#0a0a0a] transition-colors inline-flex items-center gap-1.5 cursor-pointer'
+                : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors inline-flex items-center gap-1.5 cursor-pointer';
+
+            modeFocusBtn.className = viewMode === 'focus'
+                ? 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#e1bc83] text-[#0a0a0a] transition-colors inline-flex items-center gap-1.5 cursor-pointer'
+                : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors inline-flex items-center gap-1.5 cursor-pointer';
+
+            // Period filters (only for drawings)
+            periodFiltersEl.innerHTML = '';
+            if (activeSection === 'drawings') {
+                shuffleBtn.style.display = 'inline-flex';
+                getAvailableYears().forEach(yr => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = yr;
+                    btn.className = activeYear === yr
+                        ? 'px-3 py-1.5 rounded-full text-xs font-medium bg-white/15 text-white border border-white/20 transition-colors shrink-0 cursor-pointer'
+                        : 'px-3 py-1.5 rounded-full text-xs text-zinc-400 hover:text-zinc-200 bg-[#121215] border border-white/[0.07] hover:border-[#e1bc83]/40 transition-colors shrink-0 cursor-pointer';
+                    btn.onclick = () => {
+                        activeYear = yr;
+                        render();
+                    };
+                    periodFiltersEl.appendChild(btn);
+                });
             } else {
-                togglePhotosBtn.querySelector('span').innerText = `Kişisel Fotoğraflar (${photoList.length})`;
+                shuffleBtn.style.display = 'none';
             }
         }
 
-        function createCard(path, onClick) {
-            const card = document.createElement('div');
-            card.className = 'gallery-card rounded-xl overflow-hidden cursor-pointer flex flex-col group';
-            card.onclick = onClick;
-            card.innerHTML = `
-                <div class="aspect-square w-full bg-[#161616] overflow-hidden relative">
-                    <img src="${path}" alt="Görsel" loading="lazy" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-                        <span class="text-xs text-[#e1bc83] font-serif"><i class="fa-solid fa-expand mr-1"></i> Büyüt</span>
-                    </div>
-                </div>
-            `;
-            return card;
+        function render() {
+            updateControlsUI();
+            const items = getVisibleItems();
+
+            galleryStage.className = viewMode === 'focus'
+                ? 'w-full max-w-6xl mb-16 gallery-focus'
+                : 'w-full max-w-6xl mb-16 gallery-masonry';
+
+            galleryStage.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const card = document.createElement('figure');
+                card.className = 'art-card rounded-xl overflow-hidden cursor-pointer group';
+                card.tabIndex = 0;
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `${activeSection === 'drawings' ? 'Çizim' : 'Fotoğraf'} ${index + 1} (${item.label})`);
+
+                const openHandler = () => openLightbox(items, index);
+                card.onclick = openHandler;
+                card.onkeydown = (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openHandler();
+                    }
+                };
+
+                const img = document.createElement('img');
+                img.src = item.path;
+                img.alt = `Ömer Külhancı — ${item.label}`;
+                img.loading = index < 6 ? 'eager' : 'lazy';
+                img.decoding = 'async';
+
+                card.appendChild(img);
+
+                // In Focus mode, show a quiet period caption beneath each large drawing
+                if (viewMode === 'focus') {
+                    const cap = document.createElement('figcaption');
+                    cap.className = 'px-4 py-2.5 flex items-center justify-between text-xs text-zinc-500 border-t border-white/[0.05]';
+                    cap.innerHTML = `<span class="font-mono">${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}</span><span>${item.label}</span>`;
+                    card.appendChild(cap);
+                }
+
+                galleryStage.appendChild(card);
+            });
         }
 
-        // Toggle Photos
-        togglePhotosBtn.onclick = () => {
-            const isHidden = photosContainer.classList.contains('hidden');
-            if (isHidden) {
-                photosContainer.classList.remove('hidden');
-                toggleIcon.className = 'fa-solid fa-chevron-up ml-1 text-xs';
-            } else {
-                photosContainer.classList.add('hidden');
-                toggleIcon.className = 'fa-solid fa-chevron-down ml-1 text-xs';
-            }
-        };
-
-        // Lightbox Logic
-        function openLightbox(list, index, label) {
-            currentList = list;
-            currentIndex = index;
-            currentLabel = label;
+        // Lightbox
+        function openLightbox(list, index) {
+            lbList = list;
+            lbIndex = index;
+            lbZoomed = false;
+            buildFilmstrip();
             updateLightbox();
             lightbox.classList.remove('hidden-lightbox');
             lightbox.classList.add('visible-lightbox');
@@ -280,44 +530,119 @@
         }
 
         function closeLightbox() {
+            lbZoomed = false;
+            lightboxImg.classList.remove('zoomed');
             lightbox.classList.remove('visible-lightbox');
             lightbox.classList.add('hidden-lightbox');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = '';
+        }
+
+        function toggleZoom() {
+            lbZoomed = !lbZoomed;
+            lightboxImg.classList.toggle('zoomed', lbZoomed);
+            zoomBtn.textContent = lbZoomed ? 'Normal (1x)' : 'Yakınlaştır';
+        }
+
+        function buildFilmstrip() {
+            lightboxStrip.innerHTML = '';
+            lbList.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.idx = idx;
+                btn.className = 'w-11 h-11 rounded-md overflow-hidden border shrink-0 transition-all cursor-pointer';
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    lbIndex = idx;
+                    lbZoomed = false;
+                    updateLightbox();
+                };
+                const thumb = document.createElement('img');
+                thumb.src = item.path;
+                thumb.alt = '';
+                thumb.loading = 'lazy';
+                thumb.decoding = 'async';
+                thumb.className = 'w-full h-full object-cover';
+                btn.appendChild(thumb);
+                lightboxStrip.appendChild(btn);
+            });
         }
 
         function updateLightbox() {
-            lightboxImg.src = currentList[currentIndex];
-            lightboxCounter.innerText = `${currentIndex + 1} / ${currentList.length}`;
-            lightboxTitle.innerText = `Ömer Külhancı Arşivi (${currentLabel} #${currentIndex + 1})`;
+            const item = lbList[lbIndex];
+            if (!item) return;
+
+            lightboxImg.classList.toggle('zoomed', lbZoomed);
+            zoomBtn.textContent = lbZoomed ? 'Normal (1x)' : 'Yakınlaştır';
+            lightboxImg.src = item.path;
+            lightboxImg.alt = `Ömer Külhancı — ${item.label}`;
+            lightboxCounter.textContent = `${lbIndex + 1} / ${lbList.length}`;
+            lightboxMeta.textContent = `${activeSection === 'drawings' ? 'Çizim' : 'Fotoğraf'} · ${item.label}`;
+
+            Array.from(lightboxStrip.children).forEach((btn, idx) => {
+                const active = idx === lbIndex;
+                btn.className = active
+                    ? 'w-11 h-11 rounded-md overflow-hidden border-2 border-[#e1bc83] opacity-100 scale-105 shrink-0 transition-all cursor-pointer'
+                    : 'w-11 h-11 rounded-md overflow-hidden border border-white/15 opacity-45 hover:opacity-85 shrink-0 transition-all cursor-pointer';
+                if (active) {
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
         }
 
-        function prevImage() {
-            currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+        function stepLightbox(delta) {
+            if (!lbList.length) return;
+            lbIndex = (lbIndex + delta + lbList.length) % lbList.length;
+            lbZoomed = false;
             updateLightbox();
         }
 
-        function nextImage() {
-            currentIndex = (currentIndex + 1) % currentList.length;
-            updateLightbox();
-        }
+        // Event bindings
+        sectionDrawingsBtn.onclick = () => { activeSection = 'drawings'; render(); };
+        sectionPhotosBtn.onclick = () => { activeSection = 'photos'; render(); };
+        modeWallBtn.onclick = () => { viewMode = 'wall'; render(); };
+        modeFocusBtn.onclick = () => { viewMode = 'focus'; render(); };
+        shuffleBtn.onclick = () => {
+            workingDrawings = shuffleCopy(workingDrawings);
+            render();
+        };
 
-        prevBtn.onclick = (e) => { e.stopPropagation(); prevImage(); };
-        nextBtn.onclick = (e) => { e.stopPropagation(); nextImage(); };
+        prevBtn.onclick = (e) => { e.stopPropagation(); stepLightbox(-1); };
+        nextBtn.onclick = (e) => { e.stopPropagation(); stepLightbox(1); };
         closeBtn.onclick = closeLightbox;
+        zoomBtn.onclick = (e) => { e.stopPropagation(); toggleZoom(); };
+        lightboxImg.onclick = (e) => { e.stopPropagation(); toggleZoom(); };
 
         lightbox.onclick = (e) => {
-            if (e.target === lightbox) closeLightbox();
+            if (e.target === lightbox || e.target.id === 'lightbox-img-wrap' || e.target.id === 'lightbox-viewport') {
+                closeLightbox();
+            }
         };
+
+        // Touch swipe for mobile lightbox
+        lightbox.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            if (lbZoomed || e.changedTouches.length !== 1) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                stepLightbox(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
 
         document.addEventListener('keydown', (e) => {
             if (!lightbox.classList.contains('visible-lightbox')) return;
             if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') prevImage();
-            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+            if (e.key === 'z' || e.key === 'Z') toggleZoom();
         });
 
-        // Initialize Galleries
-        renderGalleries();
+        render();
     </script>
 </body>
 </html>
